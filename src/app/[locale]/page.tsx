@@ -17,7 +17,7 @@ export default async function Home() {
   const t = await getTranslations();
   const greek = (await getLocale()) === "el";
   const [first, last] = t("name").split(" ");
-  function links(repo: string, site?: string) {
+  function links(repo: string, site?: string, siteLabel = t("site")) {
     return (
       <div className="links">
         <a href={github + "/" + repo}>
@@ -25,7 +25,7 @@ export default async function Home() {
         </a>
         {site && (
           <a href={site}>
-            {t("site")} <ArrowUpRight />
+            {siteLabel} <ArrowUpRight />
           </a>
         )}
       </div>
@@ -64,6 +64,7 @@ export default async function Home() {
             <p>
               {t("intro")} {t("build")}
             </p>
+            <p>{t("homelab")}</p>
             <div className="links">
               <a className="button" href="#projects">
                 {t("view")} <ArrowDown />
@@ -87,6 +88,27 @@ export default async function Home() {
             <Asterisk />
             {t("selected")}
           </h2>
+          <article className="feature pitchy">
+            <div>
+              <h3>Pitchy</h3>
+              <p>{t("pitchy")}</p>
+              <div className="stack">Kotlin · Jetpack Compose · Rust</div>
+              {links("Pitchy", github + "/Pitchy/releases", t("downloadPitchy"))}
+            </div>
+            <table className="tunings">
+              <caption>{t("pitchyPresets")}</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">{t("threeCourse")}</th>
+                  <td>D3 · A3 · D4</td>
+                </tr>
+                <tr>
+                  <th scope="row">{t("fourCourse")}</th>
+                  <td>C3 · F3 · A3 · D4</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
           <article className="feature">
             <div className="phones">
               {["overview", "scan"].map((screen) => (
