@@ -205,6 +205,43 @@ h3 {
   margin-top: 14px;
   font-size: 46px;
 }
+.pitchy {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 36px;
+}
+.pitchy h3 {
+  margin-top: 0;
+}
+.tunings {
+  width: 100%;
+  padding: 0 clamp(16px, 3vw, 32px) 20px;
+  border-spacing: 0;
+  color: #073f36;
+  background: #e7f2eb;
+  border-radius: 0 0 12px 12px;
+}
+.tunings caption {
+  padding: 24px clamp(16px, 3vw, 32px) 12px;
+  border-radius: 12px 12px 0 0;
+  background: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+.tunings th,
+.tunings td {
+  border-top: 1px solid #bdcfc5;
+  padding: 12px 0;
+  font-size: 1rem;
+}
+.tunings th {
+  text-align: left;
+  font-weight: 400;
+}
+.tunings td {
+  font-family: monospace;
+  text-align: right;
+}
 article p {
   font-size: 17px;
 }
