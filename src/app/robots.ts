@@ -1,8 +1,8 @@
+import { siteUrl } from '@/lib/site';
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = 'https://kapelakos.dev';
-  return {
+    return {
     rules: {
       userAgent: '*',
       allow: '/',
