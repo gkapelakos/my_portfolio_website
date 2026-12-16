@@ -1,0 +1,27 @@
+<svg viewBox="0 0 520 422" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" fill="#555652"/></pattern>
+ <pattern id="vents" width="6" height="6" patternUnits="userSpaceOnUse"><path stroke="#a9aaa4" d="M2 0v6"/></pattern>
+ <pattern id="side" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#686963" d="M0 0v4"/></pattern>
+ <g id="node" stroke="#cbc9bd" stroke-width="1.25" stroke-linejoin="round">
+ <path fill="#292a28" d="M64 118 214 27 454 85 304 176Z"/>
+ <path fill="none" stroke="#686962" d="M83 117 216 36 435 86 302 167Z"/>
+ <g transform="matrix(1 .242 0 1 64 118)">
+ <rect width="240" height="49" rx="3" fill="#181917"/>
+ <rect x="7" y="6" width="121" height="37" fill="url(#vents)" stroke="#73746e"/>
+ <path stroke="#ff713e" stroke-width="4" d="M11 8v33"/>
+ <g fill="#090a09"><circle cx="145" cy="25" r="4"/><rect x="156" y="22" width="12" height="5" rx="2"/><path d="M177 16h15v6h-15zM177 28h15v6h-15z"/><circle cx="219" cy="24" r="10"/></g>
+ <circle cx="219" cy="24" r="3" fill="#ff7747" stroke="none"/>
+ </g>
+ <g transform="matrix(1 -.607 0 1 304 176)">
+ <rect width="150" height="49" rx="2" fill="#20211e"/>
+ <rect x="10" y="7" width="91" height="35" stroke="none" fill="url(#side)"/>
+ <path d="M142 0v49M5 0v49" stroke="#777873"/>
+ </g></g>
+</defs>
+<rect width="520" height="422" fill="url(#grid)"/>
+<path d="M64 95v276M454 57v246M304 349v61M38 336l279 68 159-97" fill="none" stroke="#797974" stroke-dasharray="3 5"/>
+<use href="#node" y="154"/><use href="#node" y="83"/><use href="#node" y="12"/>
+<g fill="none" stroke="#ff7948" stroke-width="1.6"><path d="M273 109l71-72h105M57 131h14m-7-7v14M447 250h14m-7-7v14"/><circle cx="273" cy="109" r="4" fill="#ff7948"/></g>
+<text x="350" y="28" fill="#ff9266" font-family="monospace" font-size="14">3 × LENOVO 1L</text>
+</svg>
