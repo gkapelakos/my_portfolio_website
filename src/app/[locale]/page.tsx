@@ -1,174 +1,160 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  ArrowUp,
-  Asterisk,
-  Globe,
-  Star,
-} from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowUp } from "lucide-react";
+import Tones from "./tones";
 
-const github = "https://github.com/gkapelakos";
-const email = "johnkapelakos5@gmail.com";
-
+const git = "https://github.com/gkapelakos",
+  email = "johnkapelakos5@gmail.com";
 export default async function Home() {
-  const t = await getTranslations();
-  const greek = (await getLocale()) === "el";
-  const [first, last] = t("name").split(" ");
-  function links(repo: string, site?: string, siteLabel = t("site")) {
-    return (
-      <div className="links">
-        <a href={github + "/" + repo}>
-          {t("source")} <ArrowUpRight />
-        </a>
-        {site && (
-          <a href={site}>
-            {siteLabel} <ArrowUpRight />
-          </a>
-        )}
-      </div>
-    );
-  }
+  const t = await getTranslations(),
+    el = (await getLocale()) === "el";
+  const projects = [
+    [
+      "PennyPilot",
+      "why",
+      "Flutter / Dart / ML Kit",
+      "PennyPilot",
+      "https://pennypilot-website.vercel.app/",
+    ],
+    [
+      "Backplane",
+      "web",
+      "Next.js / TypeScript",
+      "backplane-website",
+      "https://backplane-website.vercel.app/",
+    ],
+    [
+      "Pitchy",
+      "pitchy",
+      "Kotlin / Jetpack Compose / Rust",
+      "Pitchy",
+      git + "/Pitchy/releases",
+    ],
+    ["Autopilot", "linux", "Bash / Linux", "Autopilot-Linux-Script"],
+  ];
   return (
     <>
       <header id="top">
         <a className="logo" href="#top" aria-label={t("name")}>
-          <Asterisk />
+          <i />
           gk
         </a>
         <nav>
           <a href="#projects">{t("work")}</a>
+          <a href="#lab">Homelab</a>
           <a href="#contact">{t("contact")}</a>
-          <Link
-            href="/"
-            locale={greek ? "en" : "el"}
-            lang={greek ? "en" : "el"}
-          >
-            <Globe />
-            {greek ? "EN" : "EL"}
+          <Link href="/" locale={el ? "en" : "el"} lang={el ? "en" : "el"}>
+            {el ? "EN" : "EL"}
           </Link>
         </nav>
       </header>
       <main>
         <section className="hero">
           <div>
-            <div className="status">{t("available")}</div>
+            <small>
+              <b />
+              {t("available")}
+            </small>
             <h1>
-              {first}
+              {t("name").split(" ")[0]}
               <br />
-              {last}
-              <span>.</span>
+              {t("name").split(" ")[1]}
+              <em>.</em>
             </h1>
-            <p>
-              {t("intro")} {t("build")}
-            </p>
-            <p>{t("homelab")}</p>
+            <p>{t("build")}</p>
             <div className="links">
-              <a className="button" href="#projects">
-                {t("view")} <ArrowDown />
+              <a className="cta" href="#contact">
+                {t("contactMe")}
+                <ArrowUpRight />
               </a>
-              <a href={github}>
-                GitHub <ArrowUpRight />
+              <a href="#projects">
+                {t("view")}
+                <ArrowDown />
               </a>
             </div>
           </div>
-          <Image
-            className="computer"
-            src="/computer.svg"
-            alt=""
-            width={400}
-            height={320}
-            priority
-          />
+          <a className="drawing" href="#lab">
+            <Image
+              src="/cluster.svg"
+              alt=""
+              width={520}
+              height={422}
+              priority
+            />
+            <small>
+              {t("diagram")} <ArrowDown />
+            </small>
+          </a>
         </section>
         <section id="projects">
-          <h2>
-            <Asterisk />
-            {t("selected")}
-          </h2>
-          <article className="feature pitchy">
-            <div>
-              <h3>Pitchy</h3>
-              <p>{t("pitchy")}</p>
-              <div className="stack">Kotlin · Jetpack Compose · Rust</div>
-              {links("Pitchy", github + "/Pitchy/releases", t("downloadPitchy"))}
-            </div>
-            <table className="tunings">
-              <caption>{t("pitchyPresets")}</caption>
-              <tbody>
-                <tr>
-                  <th scope="row">{t("threeCourse")}</th>
-                  <td>D3 · A3 · D4</td>
-                </tr>
-                <tr>
-                  <th scope="row">{t("fourCourse")}</th>
-                  <td>C3 · F3 · A3 · D4</td>
-                </tr>
-              </tbody>
-            </table>
-          </article>
-          <article className="feature">
-            <div className="phones">
-              {["overview", "scan"].map((screen) => (
-                <Image
-                  key={screen}
-                  src={"/images/screenshot-" + screen + ".png"}
-                  width={1200}
-                  height={2670}
-                  sizes="(max-width: 720px) 42vw, 260px"
-                  alt=""
-                />
-              ))}
-            </div>
-            <div>
-              <small>
-                <Star />
-                {t("favorite")}
-              </small>
-              <h3>PennyPilot</h3>
-              <p>{t("why")}</p>
-              <p>{t("how")}</p>
-              <div className="stack">Flutter · Dart · Isar · ML Kit</div>
-              {links("PennyPilot", "https://pennypilot-website.vercel.app/")}
-            </div>
-          </article>
-          <div className="pair">
-            <article>
-              <h3>Autopilot</h3>
-              <p>{t("linux")}</p>
-              <div className="stack">Bash · Linux</div>
-              {links("Autopilot-Linux-Script")}
-            </article>
-            <article>
-              <h3>Backplane</h3>
-              <p>{t("web")}</p>
-              <div className="stack">Next.js · TypeScript · Tailwind CSS</div>
-              {links(
-                "backplane-website",
-                "https://backplane-website.vercel.app/",
-              )}
-            </article>
+          <h2>{t("selected")}</h2>
+          <div className="grid">
+            {projects.map(([name, copy, tools, repo, url], i) => (
+              <article key={repo}>
+                {i < 2 && (
+                  <a href={url} className="shot">
+                    <Image
+                      src={"/images/work-" + i + ".webp"}
+                      alt={name + " – " + t("site")}
+                      width={1360}
+                      height={920}
+                      sizes="(max-width:760px) 94vw, 560px"
+                    />
+                  </a>
+                )}
+                <h3>{name}</h3>
+                <small>{tools}</small>
+                <p>{t(copy)}</p>
+                {i === 2 && <Tones label={t("tone")} />}
+                <div className="links">
+                  {url && (
+                    <a href={url}>
+                      {i === 2 ? t("downloadPitchy") : t("site")}
+                      <ArrowUpRight />
+                    </a>
+                  )}
+                  <a href={git + "/" + repo}>
+                    {t("source")}
+                    <ArrowUpRight />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="lab" className="grid">
+          <div>
+            <h2>Homelab</h2>
+            <p>{t("homelab")}</p>
+            <p>{t("intro")}</p>
+          </div>
+          <div>
+            <h3>Proxmox HA</h3>
+            <p>{t("nodes")}</p>
+            <h3>NAS</h3>
+            <p>{t("nas")}</p>
           </div>
         </section>
         <section id="contact">
           <h2>{t("invite")}</h2>
           <p>{t("email")}</p>
-          <a className="button" href={"mailto:" + email}>
-            {email} <ArrowUpRight />
+          <a href={"mailto:" + email}>
+            {email}
+            <ArrowUpRight />
           </a>
         </section>
       </main>
       <footer>
-        <a href={github}>
+        <a href={git}>
           GitHub <ArrowUpRight />
         </a>
         <a href="https://www.linkedin.com/in/gkapelakos/">
           LinkedIn <ArrowUpRight />
         </a>
         <a href="#top">
-          {t("top")} <ArrowUp />
+          {t("top")}
+          <ArrowUp />
         </a>
       </footer>
     </>
