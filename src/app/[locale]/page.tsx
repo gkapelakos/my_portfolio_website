@@ -16,6 +16,8 @@ export default async function Home() {
       "Flutter / Dart / ML Kit",
       "PennyPilot",
       "https://pennypilot-website.vercel.app/",
+      "/images/pennypilot.webp",
+      t("pennyPreview"),
     ],
     [
       "Backplane",
@@ -23,6 +25,7 @@ export default async function Home() {
       "Next.js / TypeScript",
       "backplane-website",
       "https://backplane-website.vercel.app/",
+      "/images/work-1.webp",
     ],
     [
       "Pitchy",
@@ -90,13 +93,13 @@ export default async function Home() {
         <section id="projects">
           <h2>{t("selected")}</h2>
           <div className="grid">
-            {projects.map(([name, copy, tools, repo, url], i) => (
+            {projects.map(([name, copy, tools, repo, url, image, alt], i) => (
               <article key={repo}>
-                {i < 2 && (
+                {image && (
                   <a href={url} className="shot">
                     <Image
-                      src={"/images/work-" + i + ".webp"}
-                      alt={name + " – " + t("site")}
+                      src={image}
+                      alt={alt ?? name + " – " + t("site")}
                       width={1360}
                       height={920}
                       sizes="(max-width:760px) 94vw, 560px"
