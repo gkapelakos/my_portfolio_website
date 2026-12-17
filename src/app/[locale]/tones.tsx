@@ -28,6 +28,21 @@ export default function Tones({ label }: { label: string }) {
   }
   return (
     <div className="tones">
+      <div className="strings" aria-hidden="true">
+        {Array.from({ length: 45 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              height:
+                12 +
+                88 *
+                  Math.abs(Math.sin(i * 0.32) * Math.sin((i * Math.PI) / 44)) +
+                "%",
+              animationDelay: -i * 0.04 + "s",
+            }}
+          />
+        ))}
+      </div>
       <small>
         <Volume2 size={16} /> {label}
       </small>

@@ -1,3 +1,4 @@
+import Gallery from "./gallery";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -57,7 +58,7 @@ export default async function Home() {
     <>
       <header id="top">
         <a className="logo" href="#top" aria-label={t("name")}>
-          {t("name")}
+          <Image src="/mark.svg" alt="" width={58} height={34} />
         </a>
         <nav>
           <a href="#projects">{t("work")}</a>
@@ -70,30 +71,65 @@ export default async function Home() {
         </nav>
       </header>
       <main>
-        <section className="hero">
-          <h1>{t("build")}</h1>
-          <Image src="/desk.svg" alt="" width={430} height={280} priority />
-        </section>
-        <section id="projects">
-          <h2>{t("selected")}</h2>
-          <div className="grid">
-            {projects.map(([name, copy, tools, repo, url], i) => (
-              <article key={repo}>
-                {i < 2 && (
-                  <a href={url} className="shot">
+        <Gallery
+          label={t("selected")}
+          names={projects.map(([name]) => name)}
+          intro={
+            <>
+              <h1>{t("name")}</h1>
+              <p>{t("build")}</p>
+            </>
+          }
+        >
+          {projects.map(([name, copy, tools, repo, url], i) => (
+            <article key={repo}>
+              {i === 0 && (
+                <a
+                  className="stage phones"
+                  href={url}
+                  aria-label={name + " – " + t("site")}
+                >
+                  {["overview", "scan"].map((view) => (
                     <Image
-                      src={"/images/work-" + i + ".webp"}
-                      alt={name + " – " + t("site")}
-                      width={1360}
-                      height={920}
-                      sizes="(max-width:720px) 90vw, 520px"
+                      key={view}
+                      src={"/images/screenshot-" + view + ".png"}
+                      alt=""
+                      width={1200}
+                      height={2670}
+                      sizes="(max-width:780px) 34vw, 22vw"
+                      priority
                     />
-                  </a>
-                )}
-                <h3>{name}</h3>
-                <small>{tools}</small>
-                <p>{t(copy)}</p>
-                {i === 2 && <Tones label={t("tone")} />}
+                  ))}
+                </a>
+              )}
+              {i === 1 && (
+                <a className="stage web" href={url}>
+                  <Image
+                    src="/images/work-1.webp"
+                    alt={name + " – " + t("site")}
+                    width={1360}
+                    height={920}
+                    sizes="(max-width:780px) 86vw, 50vw"
+                  />
+                </a>
+              )}
+              {i === 2 && (
+                <div className="stage audio">
+                  <Tones label={t("tone")} />
+                </div>
+              )}
+              {i === 3 && (
+                <div className="stage linux" aria-hidden="true">
+                  <div>
+                    #!<span>/bin/bash</span>
+                  </div>
+                </div>
+              )}
+              <div className="caption">
+                <div>
+                  <h3>{name}</h3>
+                  <small>{tools}</small>
+                </div>
                 <div className="links">
                   {url && (
                     <a href={url}>
@@ -106,10 +142,11 @@ export default async function Home() {
                     <ArrowUpRight />
                   </a>
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
+              </div>
+              <p>{t(copy)}</p>
+            </article>
+          ))}
+        </Gallery>
         <section id="about" className="grid">
           <h2>{t("about")}</h2>
           <p>
