@@ -4,6 +4,24 @@ import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, ArrowDown, ArrowUp } from "lucide-react";
 import Tones from "./tones";
 
+function serviceLink(href: string) {
+  return function renderLink(name: React.ReactNode) {
+    return <a href={href}>{name}</a>;
+  };
+}
+
+const services = {
+  proxmox: serviceLink("https://www.proxmox.com/en/products/proxmox-virtual-environment/overview"),
+  jellyfin: serviceLink("https://jellyfin.org/"),
+  immich: serviceLink("https://immich.app/"),
+  nextcloud: serviceLink("https://nextcloud.com/"),
+  adguard: serviceLink("https://adguard.com/en/adguard-home/overview.html"),
+  qbittorrent: serviceLink("https://www.qbittorrent.org/"),
+  bitwarden: serviceLink("https://bitwarden.com/"),
+  tailscale: serviceLink("https://tailscale.com/"),
+  opnsense: serviceLink("https://opnsense.org/"),
+};
+
 const git = "https://github.com/gkapelakos",
   email = "johnkapelakos5@gmail.com";
 export default async function Home() {
@@ -121,7 +139,7 @@ export default async function Home() {
         <section id="lab" className="grid">
           <div>
             <h2>Homelab</h2>
-            <p>{t("homelab")}</p>
+            <p>{t.rich("homelab", services)}</p>
             <Image
               src="/cluster.svg"
               alt={t("diagram")}
@@ -135,10 +153,12 @@ export default async function Home() {
             <h3>NAS</h3>
             <p>{t("nas")}</p>
             <h3>{t("services")}</h3>
-            <p>{t("media")}</p>
-            <p>{t("tools")}</p>
+            <p>{t.rich("media", services)}</p>
+            <p>{t.rich("tools", services)}</p>
+            <h3>Router</h3>
+            <p>{t.rich("router", services)}</p>
             <h3>Tailscale</h3>
-            <p>{t("remote")}</p>
+            <p>{t.rich("remote", services)}</p>
           </div>
         </section>
         <section id="contact">

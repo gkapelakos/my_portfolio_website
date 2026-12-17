@@ -5,7 +5,7 @@
   "about": "About me",
   "background": "I graduated from Zanneio Model General High School in Piraeus with a final grade of 18.8/20. I write code in C++, Bash, Rust and Dart and build apps with Flutter.",
   "build": "I build websites, mobile apps and Linux tools from Lamia, Greece.",
-  "homelab": "Five years ago I set up my first home server. Today I run Proxmox on all three mini PCs in a high-availability cluster. I turned an old desktop into a NAS.",
+  "homelab": "Five years ago I set up my first home server. Today I run <proxmox>Proxmox</proxmox> on all three mini PCs in a high-availability cluster. I turned an old desktop into a NAS.",
   "work": "Projects",
   "contact": "Contact",
   "view": "See my work",
@@ -27,7 +27,8 @@
   "nodes": "Three Lenovo 1L PCs, each with a Core i5-13400T, 16 GB of RAM and two 1 TB drives in RAID 1.",
   "nas": "Two mirrored 256 GB SSDs and five 12 TB hard drives. The hard drive array can tolerate one drive failure.",
   "services": "Services",
-  "media": "I stream movies and shows with Jellyfin, keep all my photos in Immich instead of Google Photos, and sync files with Nextcloud.",
-  "tools": "AdGuard Home blocks ads across my network. I use qBittorrent for downloads and Bitwarden to manage my passwords.",
-  "remote": "All three mini PCs and the NAS share my private Tailscale VPN. I can reach all my services and files from anywhere in the world."
+  "media": "I stream movies and shows with <jellyfin>Jellyfin</jellyfin>, keep all my photos in <immich>Immich</immich> instead of Google Photos, and sync files with <nextcloud>Nextcloud</nextcloud>.",
+  "tools": "<adguard>AdGuard Home</adguard> blocks ads across my network. I use <qbittorrent>qBittorrent</qbittorrent> for downloads and <bitwarden>Bitwarden</bitwarden> to manage my passwords.",
+  "remote": "All three mini PCs and the NAS share my private <tailscale>Tailscale</tailscale> VPN. I can reach all my services and files from anywhere in the world.",
+  "router": "I built my own router using <opnsense>OPNsense</opnsense> on a ZimaBoard 1 with a four-port 10 Gbps network card. This gives me control over network settings that my ISP’s router locks down."
 }

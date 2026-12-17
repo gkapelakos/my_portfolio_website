@@ -204,6 +204,13 @@ article a svg,
 #lab h3 {
   font: 18px monospace;
 }
+#lab p a {
+  display: inline;
+  font-size: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-underline-offset: 0.2em;
+}
 #lab p + h3 {
   margin-top: 32px;
 }
