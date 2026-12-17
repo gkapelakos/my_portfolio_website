@@ -1,3 +1,4 @@
+import Knot from "./knot";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -11,7 +12,9 @@ function serviceLink(href: string) {
 }
 
 const services = {
-  proxmox: serviceLink("https://www.proxmox.com/en/products/proxmox-virtual-environment/overview"),
+  proxmox: serviceLink(
+    "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview",
+  ),
   jellyfin: serviceLink("https://jellyfin.org/"),
   immich: serviceLink("https://immich.app/"),
   nextcloud: serviceLink("https://nextcloud.com/"),
@@ -55,11 +58,11 @@ export default async function Home() {
     <>
       <header id="top">
         <a className="logo" href="#top" aria-label={t("name")}>
-          <i />
-          gk
+          gk<em>.</em>
         </a>
         <nav>
           <a href="#projects">{t("work")}</a>
+          <a href="#about">{t("about")}</a>
           <a href="#lab">Homelab</a>
           <a href="#contact">{t("contact")}</a>
           <Link href="/" locale={el ? "en" : "el"} lang={el ? "en" : "el"}>
@@ -75,10 +78,12 @@ export default async function Home() {
               {t("available")}
             </small>
             <h1>
-              {t("name").split(" ")[0]}
-              <br />
-              {t("name").split(" ")[1]}
-              <em>.</em>
+              <span>{t("name").split(" ")[0]}</span>
+
+              <span>
+                {t("name").split(" ")[1]}
+                <em>.</em>
+              </span>
             </h1>
             <p>{t("build")}</p>
             <div className="links">
@@ -92,16 +97,13 @@ export default async function Home() {
               </a>
             </div>
           </div>
-          <aside className="portrait" aria-hidden="true" />
-        </section>
-        <section className="grid">
-          <h2>{t("about")}</h2>
-          <p>
-            {t("intro")} {t("background")}
-          </p>
+          <Knot el={el} />
         </section>
         <section id="projects">
-          <h2>{t("selected")}</h2>
+          <h2>
+            {t("selected")}
+            <sup>04</sup>
+          </h2>
           <div className="grid">
             {projects.map(([name, copy, tools, repo, url], i) => (
               <article key={repo}>
@@ -115,6 +117,14 @@ export default async function Home() {
                       sizes="(max-width:760px) 94vw, 560px"
                     />
                   </a>
+                )}
+                {i === 3 && (
+                  <pre aria-hidden="true">
+                    <span>$</span> ./autopilot.sh{"\n\n"}
+                    <span>✓</span> Linux{"\n"}
+                    <span>›</span> {el ? "Επιλογή προφίλ" : "Choose a preset"}{" "}
+                    <b />
+                  </pre>
                 )}
                 <h3>{name}</h3>
                 <small>{tools}</small>
@@ -135,6 +145,12 @@ export default async function Home() {
               </article>
             ))}
           </div>
+        </section>
+        <section id="about" className="grid">
+          <h2>{t("about")}</h2>
+          <p>
+            {t("intro")} {t("background")}
+          </p>
         </section>
         <section id="lab" className="grid">
           <div>
