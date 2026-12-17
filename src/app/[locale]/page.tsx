@@ -57,9 +57,6 @@ export default async function Home() {
   return (
     <>
       <header id="top">
-        <a className="logo" href="#top" aria-label={t("name")}>
-          <Image src="/mark.svg" alt="" width={58} height={34} />
-        </a>
         <nav>
           <a href="#projects">{t("work")}</a>
           <a href="#about">{t("about")}</a>
@@ -89,13 +86,13 @@ export default async function Home() {
                   href={url}
                   aria-label={name + " – " + t("site")}
                 >
-                  {["overview", "scan"].map((view) => (
+                  {["wallet", "insights"].map((view) => (
                     <Image
                       key={view}
-                      src={"/images/screenshot-" + view + ".png"}
+                      src={"/images/pennypilot-" + view + ".png"}
                       alt=""
-                      width={1200}
-                      height={2670}
+                      width={1170}
+                      height={2550}
                       sizes="(max-width:780px) 34vw, 22vw"
                       priority
                     />

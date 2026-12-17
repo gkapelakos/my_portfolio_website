@@ -42,7 +42,11 @@ nav,
 footer {
   gap: clamp(20px, 3vw, 54px);
 }
+nav {
+  width: 100%;
+}
 nav a:last-child {
+  margin-left: auto;
   color: var(--hot);
   font: bold 15px monospace;
 }
@@ -369,9 +373,6 @@ footer a:last-child {
 @media (max-width: 800px) {
   header {
     height: 72px;
-  }
-  .logo img {
-    width: 42px;
   }
   nav,
   footer {
