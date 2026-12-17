@@ -2,6 +2,8 @@
   "title": "Giannis Kapelakos — Freelance developer",
   "name": "Giannis Kapelakos",
   "intro": "I study Computer Science and Telecommunications at the University of Thessaly in Lamia, Greece.",
+  "about": "About me",
+  "background": "I graduated from Zanneio Model General High School in Piraeus with a final grade of 18.8/20. I write code in C++, Bash, Rust and Dart and build apps with Flutter.",
   "build": "I build websites, mobile apps and Linux tools from Lamia, Greece.",
   "homelab": "Five years ago I set up my first home server. Today I run Proxmox on all three mini PCs in a high-availability cluster. I turned an old desktop into a NAS.",
   "work": "Projects",

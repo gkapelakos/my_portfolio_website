@@ -76,6 +76,12 @@ export default async function Home() {
           </div>
           <aside className="portrait" aria-hidden="true" />
         </section>
+        <section className="grid">
+          <h2>{t("about")}</h2>
+          <p>
+            {t("intro")} {t("background")}
+          </p>
+        </section>
         <section id="projects">
           <h2>{t("selected")}</h2>
           <div className="grid">
