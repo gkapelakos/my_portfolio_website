@@ -1,8 +1,7 @@
-import Knot from "./knot";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight, ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
 import Tones from "./tones";
 
 function serviceLink(href: string) {
@@ -58,7 +57,7 @@ export default async function Home() {
     <>
       <header id="top">
         <a className="logo" href="#top" aria-label={t("name")}>
-          gk<em>.</em>
+          {t("name")}
         </a>
         <nav>
           <a href="#projects">{t("work")}</a>
@@ -72,38 +71,11 @@ export default async function Home() {
       </header>
       <main>
         <section className="hero">
-          <div>
-            <small>
-              <b />
-              {t("available")}
-            </small>
-            <h1>
-              <span>{t("name").split(" ")[0]}</span>
-
-              <span>
-                {t("name").split(" ")[1]}
-                <em>.</em>
-              </span>
-            </h1>
-            <p>{t("build")}</p>
-            <div className="links">
-              <a className="cta" href="#contact">
-                {t("contactMe")}
-                <ArrowUpRight />
-              </a>
-              <a href="#projects">
-                {t("view")}
-                <ArrowDown />
-              </a>
-            </div>
-          </div>
-          <Knot el={el} />
+          <h1>{t("build")}</h1>
+          <Image src="/desk.svg" alt="" width={430} height={280} priority />
         </section>
         <section id="projects">
-          <h2>
-            {t("selected")}
-            <sup>04</sup>
-          </h2>
+          <h2>{t("selected")}</h2>
           <div className="grid">
             {projects.map(([name, copy, tools, repo, url], i) => (
               <article key={repo}>
@@ -114,17 +86,9 @@ export default async function Home() {
                       alt={name + " – " + t("site")}
                       width={1360}
                       height={920}
-                      sizes="(max-width:760px) 94vw, 560px"
+                      sizes="(max-width:720px) 90vw, 520px"
                     />
                   </a>
-                )}
-                {i === 3 && (
-                  <pre aria-hidden="true">
-                    <span>$</span> ./autopilot.sh{"\n\n"}
-                    <span>✓</span> Linux{"\n"}
-                    <span>›</span> {el ? "Επιλογή προφίλ" : "Choose a preset"}{" "}
-                    <b />
-                  </pre>
                 )}
                 <h3>{name}</h3>
                 <small>{tools}</small>
