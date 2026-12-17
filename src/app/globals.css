@@ -86,9 +86,11 @@ nav a:last-child {
 .hero > div {
   width: 54%;
 }
-.drawing {
+.portrait {
+  aspect-ratio: 520 / 422;
+  background: #393939;
+  border-radius: 6px;
   width: 43%;
-  flex-direction: column;
 }
 img {
   display: block;
@@ -104,9 +106,6 @@ small {
 }
 .hero small {
   color: #dfddd4;
-}
-.drawing:hover small {
-  color: var(--hot);
 }
 b {
   background: var(--hot);
@@ -267,16 +266,16 @@ footer a:last-child {
     align-items: flex-start;
     gap: 36px;
   }
+  .portrait {
+    width: min(100%, 400px);
+    align-self: center;
+  }
   .hero > div {
     width: 100%;
   }
   h1,
   :lang(el) h1 {
     font-size: min(16vw, 96px);
-  }
-  .drawing {
-    width: min(94%, 400px);
-    align-self: center;
   }
   .grid {
     grid-template-columns: 1fr;

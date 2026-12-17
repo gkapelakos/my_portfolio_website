@@ -3,7 +3,7 @@
   "name": "Giannis Kapelakos",
   "intro": "I study Computer Science and Telecommunications at the University of Thessaly in Lamia, Greece.",
   "build": "I build websites, mobile apps and Linux tools from Lamia, Greece.",
-  "homelab": "Five years ago I set up a server at home. Today I run a high-availability cluster on three PCs the size of lunchboxes. The NAS is an old desktop I put back to work.",
+  "homelab": "Five years ago I set up my first home server. Today I run Proxmox on all three mini PCs in a high-availability cluster. I turned an old desktop into a NAS.",
   "work": "Projects",
   "contact": "Contact",
   "view": "See my work",
@@ -23,5 +23,9 @@
   "diagram": "My Proxmox cluster",
   "tone": "Play a note · Four-course bouzouki",
   "nodes": "Three Lenovo 1L PCs, each with a Core i5-13400T, 16 GB of RAM and two 1 TB drives in RAID 1.",
-  "nas": "Two mirrored 256 GB SSDs and five 12 TB hard drives. The hard drive array can tolerate one drive failure."
+  "nas": "Two mirrored 256 GB SSDs and five 12 TB hard drives. The hard drive array can tolerate one drive failure.",
+  "services": "Services",
+  "media": "I stream movies and shows with Jellyfin, keep all my photos in Immich instead of Google Photos, and sync files with Nextcloud.",
+  "tools": "AdGuard Home blocks ads across my network. I use qBittorrent for downloads and Bitwarden to manage my passwords.",
+  "remote": "All three mini PCs and the NAS share my private Tailscale VPN. I can reach all my services and files from anywhere in the world."
 }

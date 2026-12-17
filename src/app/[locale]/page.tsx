@@ -74,18 +74,7 @@ export default async function Home() {
               </a>
             </div>
           </div>
-          <a className="drawing" href="#lab">
-            <Image
-              src="/cluster.svg"
-              alt=""
-              width={520}
-              height={422}
-              priority
-            />
-            <small>
-              {t("diagram")} <ArrowDown />
-            </small>
-          </a>
+          <aside className="portrait" aria-hidden="true" />
         </section>
         <section id="projects">
           <h2>{t("selected")}</h2>
@@ -127,13 +116,23 @@ export default async function Home() {
           <div>
             <h2>Homelab</h2>
             <p>{t("homelab")}</p>
-            <p>{t("intro")}</p>
+            <Image
+              src="/cluster.svg"
+              alt={t("diagram")}
+              width={520}
+              height={422}
+            />
           </div>
           <div>
             <h3>Proxmox HA</h3>
             <p>{t("nodes")}</p>
             <h3>NAS</h3>
             <p>{t("nas")}</p>
+            <h3>{t("services")}</h3>
+            <p>{t("media")}</p>
+            <p>{t("tools")}</p>
+            <h3>Tailscale</h3>
+            <p>{t("remote")}</p>
           </div>
         </section>
         <section id="contact">
